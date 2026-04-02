@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpticStyle | Premium Glasses</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        header { background: #333; color: white; padding: 20px; text-align: center; }
+        .container { display: flex; flex-wrap: wrap; justify-content: center; padding: 20px; }
+        .card { 
+            background: white; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            margin: 15px; width: 300px; overflow: hidden; text-align: center; transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card h3 { margin: 15px 0; }
+        .card p { color: #555; font-weight: bold; }
+        .btn { 
+            background: #ff5722; color: white; border: none; padding: 10px 20px; 
+            margin-bottom: 20px; border-radius: 5px; cursor: pointer; 
+        }
+        .btn:hover { background: #e64a19; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>OpticStyle Premium Eyewear</h1>
+    <p>Find your perfect look today</p>
+</header>
+
+<div class="container">
+    {% for item in products %}
+    <div class="card">
+        <img src="{{ item.image }}" alt="Glasses">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.price }}</p>
+        <button class="btn">Add to Cart</button>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
